@@ -12,7 +12,8 @@ type per instance (luminance-sorted palette, grey / grey+alpha, RGB, RGBA),
 picks the per-row PNG filter per row by abs-sum and entropy cost models
 (plus the fixed filters, all judged by real deflated size), and deflates with
 both Node's zlib level 9 (including its filtered-data strategy) and a
-hand-written lazy-LZ77 + dynamic-Huffman compressor, keeping whichever
+hand-written optimal-parse DEFLATE encoder (dynamic-programming parse with
+iterative cost refinement and per-block dynamic Huffman), keeping whichever
 stream is smaller. Every pixel is byte-identical on decode, including the
 colour of fully transparent pixels, and two runs write identical bytes.
 
